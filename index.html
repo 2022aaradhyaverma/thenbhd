@@ -1,490 +1,319 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>thenbhd</title>
-
-  <style>
-    * {
-      box-sizing: border-box;
-    }
-
-    body {
-      margin: 0;
-      background: #080808;
-      color: #f5f5f5;
-      font-family: Arial, sans-serif;
-    }
-
-    /* INTRO */
-
-    #intro {
-      position: fixed;
-      inset: 0;
-      background: #050505;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      z-index: 999;
-      animation: intro 3s forwards;
-    }
-
-    #intro h1 {
-      font-size: 55px;
-      margin: 0;
-      letter-spacing: -4px;
-      text-shadow:
-        2px 2px 0 #777,
-        -2px -2px 0 #222;
-    }
-
-    #intro p {
-      color: #888;
-      letter-spacing: 3px;
-      font-size: 11px;
-    }
-
-    @keyframes intro {
-      0% {
-        opacity: 1;
-      }
-
-      75% {
-        opacity: 1;
-      }
-
-      100% {
-        opacity: 0;
-        visibility: hidden;
-      }
-    }
-
-    /* HEADER */
-
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 50;
-
-      background: rgba(8, 8, 8, 0.94);
-      backdrop-filter: blur(15px);
-
-      border-bottom: 1px solid #333;
-
-      padding: 17px;
-
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .logo {
-      font-size: 25px;
-      font-weight: 900;
-      letter-spacing: -2px;
-    }
-
-    .by {
-      display: block;
-      font-size: 9px;
-      color: #777;
-      letter-spacing: 2px;
-      margin-top: 2px;
-    }
-
-    .buttons button {
-      background: #111;
-      color: white;
-      border: 1px solid #555;
-      border-radius: 4px;
-      padding: 9px 12px;
-      margin-left: 4px;
-      font-weight: bold;
-    }
-
-    .buttons button:active {
-      transform: scale(0.95);
-    }
-
-    /* MAIN */
-
-    main {
-      max-width: 750px;
-      margin: auto;
-      padding: 30px 18px;
-    }
-
-    .hero {
-      padding: 20px 0 25px;
-    }
-
-    .hero h1 {
-      font-size: 39px;
-      line-height: 0.95;
-      letter-spacing: -3px;
-      margin: 0 0 12px;
-    }
-
-    .hero h1 span {
-      color: #777;
-    }
-
-    .hero p {
-      color: #999;
-      font-size: 14px;
-    }
-
-    /* SEARCH */
-
-    .search {
-      width: 100%;
-      padding: 15px;
-
-      background: #101010;
-      color: white;
-
-      border: 1px solid #444;
-      border-radius: 5px;
-
-      font-size: 15px;
-      outline: none;
-
-      margin-bottom: 18px;
-    }
-
-    .search:focus {
-      border-color: #aaa;
-      box-shadow: 0 0 15px rgba(255,255,255,0.08);
-    }
-
-    /* CATEGORIES */
-
-    .categories {
-      display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      padding-bottom: 18px;
-    }
-
-    .categories button {
-      flex-shrink: 0;
-
-      background: #0d0d0d;
-      color: #aaa;
-
-      border: 1px solid #333;
-      border-radius: 3px;
-
-      padding: 9px 13px;
-    }
-
-    .categories button:hover {
-      color: white;
-      border-color: #aaa;
-    }
-
-    /* SECTION */
-
-    .section-title {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-
-      border-bottom: 1px solid #292929;
-      padding-bottom: 10px;
-      margin-bottom: 14px;
-    }
-
-    .section-title h2 {
-      font-size: 17px;
-      letter-spacing: 1px;
-    }
-
-    .section-title span {
-      color: #666;
-      font-size: 11px;
-    }
-
-    /* PRODUCTS */
-
-    .products {
-      display: grid;
-      gap: 13px;
-    }
-
-    .product {
-      background: #101010;
-
-      border: 1px solid #292929;
-      border-radius: 5px;
-
-      padding: 17px;
-
-      position: relative;
-      overflow: hidden;
-    }
-
-    .product::before {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 2px;
-
-      background: linear-gradient(
-        90deg,
-        transparent,
-        #777,
-        transparent
-      );
-    }
-
-    .product h3 {
-      margin: 0 0 9px;
-      font-size: 17px;
-    }
-
-    .price {
-      font-size: 21px;
-      font-weight: 900;
-      margin-bottom: 7px;
-    }
-
-    .description {
-      color: #999;
-      font-size: 13px;
-    }
-
-    .location {
-      color: #666;
-      font-size: 11px;
-      margin-top: 12px;
-    }
-
-    /* SELL */
-
-    .sell-big {
-      width: 100%;
-      margin-top: 25px;
-
-      background: #f1f1f1;
-      color: #080808;
-
-      border: none;
-      border-radius: 4px;
-
-      padding: 15px;
-
-      font-size: 15px;
-      font-weight: 900;
-      letter-spacing: 1px;
-    }
-
-    .sell-big:active {
-      transform: scale(0.98);
-    }
-
-    /* FOOTER */
-
-    footer {
-      text-align: center;
-      color: #444;
-      font-size: 10px;
-      letter-spacing: 2px;
-      padding: 45px 10px;
-    }
-
-    /* LIGHT MODE */
-
-    body.light {
-      background: #eeeeee;
-      color: #111;
-    }
-
-    body.light header {
-      background: rgba(238,238,238,0.94);
-      border-color: #ccc;
-    }
-
-    body.light .buttons button {
-      background: white;
-      color: #111;
-      border-color: #bbb;
-    }
-
-    body.light .search,
-    body.light .product,
-    body.light .categories button {
-      background: white;
-      color: #111;
-      border-color: #ccc;
-    }
-
-    body.light .description {
-      color: #666;
-    }
-
-    body.light .location {
-      color: #888;
-    }
-
-    body.light .sell-big {
-      background: #111;
-      color: white;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NBHD</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: #080808;
+  color: #f5f5f5;
+  font-family: Arial, sans-serif;
+}
+
+header {
+  padding: 22px;
+  border-bottom: 1px solid #292929;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  background: rgba(8,8,8,.95);
+  z-index: 10;
+}
+
+.logo {
+  font-size: 27px;
+  font-weight: 900;
+  letter-spacing: 5px;
+}
+
+button {
+  border: 1px solid #444;
+  background: #111;
+  color: white;
+  padding: 10px 15px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #222;
+}
+
+.hero {
+  min-height: 55vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 40px 20px;
+}
+
+.hero h1 {
+  font-size: clamp(50px, 13vw, 110px);
+  letter-spacing: 10px;
+  text-shadow: 0 0 20px #fff;
+}
+
+.hero p {
+  margin-top: 15px;
+  color: #aaa;
+  letter-spacing: 3px;
+}
+
+.shop {
+  padding: 30px 6%;
+}
+
+.shop h2 {
+  margin-bottom: 25px;
+  letter-spacing: 4px;
+}
+
+.products {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+.product {
+  background: #101010;
+  border: 1px solid #292929;
+  border-radius: 12px;
+  overflow: hidden;
+  transition: .2s;
+}
+
+.product:hover {
+  transform: translateY(-4px);
+  border-color: #777;
+}
+
+.product img {
+  width: 100%;
+  height: 260px;
+  object-fit: cover;
+  background: #181818;
+}
+
+.product-info {
+  padding: 17px;
+}
+
+.product-info h3 {
+  margin-bottom: 8px;
+}
+
+.price {
+  color: #aaa;
+  margin-bottom: 15px;
+}
+
+.cart {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  width: min(380px, calc(100% - 40px));
+  background: #111;
+  border: 1px solid #444;
+  border-radius: 15px;
+  padding: 20px;
+  display: none;
+  z-index: 20;
+  box-shadow: 0 0 30px rgba(255,255,255,.08);
+}
+
+.cart.open {
+  display: block;
+}
+
+.cart h2 {
+  margin-bottom: 15px;
+}
+
+.cart-item {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 0;
+  border-bottom: 1px solid #292929;
+}
+
+.total {
+  margin: 18px 0;
+  font-size: 18px;
+  font-weight: bold;
+}
+
+.empty {
+  color: #777;
+}
+
+footer {
+  margin-top: 80px;
+  padding: 30px;
+  text-align: center;
+  border-top: 1px solid #292929;
+  color: #777;
+}
+</style>
 </head>
 
 <body>
 
-  <!-- INTRO -->
+<header>
+  <div class="logo">NBHD</div>
+  <button onclick="toggleCart()">CART 🛒 (<span id="cartCount">0</span>)</button>
+</header>
 
-  <div id="intro">
-    <h1>thenbhd</h1>
-    <p>BY AARADHYA</p>
+<section class="hero">
+  <h1>NBHD</h1>
+  <p>YOUR SPACE. YOUR STYLE.</p>
+</section>
+
+<section class="shop">
+  <h2>SHOP</h2>
+  <div class="products" id="products"></div>
+</section>
+
+<div class="cart" id="cart">
+  <h2>Your Cart</h2>
+  <div id="cartItems"></div>
+
+  <div class="total">
+    Total: ₹<span id="total">0</span>
   </div>
 
+  <button onclick="placeOrder()">ORDER</button>
+  <button onclick="toggleCart()">CLOSE</button>
+</div>
 
-  <!-- HEADER -->
+<footer>
+  © 2026 NBHD
+</footer>
 
-  <header>
+<script>
 
-    <div>
-      <div class="logo">thenbhd</div>
-      <div class="by">BY AARADHYA</div>
-    </div>
+/* =========================
+   ADD YOUR PRODUCTS HERE
+   ========================= */
 
-    <div class="buttons">
-      <button onclick="toggleTheme()">◐</button>
-      <button onclick="sell()">+ SELL</button>
-    </div>
+const products = [
+  /*
+  EXAMPLE:
 
-  </header>
+  {
+    name: "Your Product",
+    price: 999,
+    image: "https://your-image-link.com/image.jpg"
+  }
 
+  Add your REAL products inside this list.
+  */
 
-  <!-- MAIN -->
+];
 
-  <main>
+/* ========================= */
 
-    <section class="hero">
+let cart = [];
 
-      <h1>
-        YOUR <span>HOOD.</span><br>
-        YOUR MARKET.
-      </h1>
+function displayProducts() {
+  const container = document.getElementById("products");
 
-      <p>
-        Buy. Sell. Trade. Keep it local.
+  if (products.length === 0) {
+    container.innerHTML = `
+      <p class="empty">
+        No products added yet.
       </p>
+    `;
+    return;
+  }
 
-    </section>
-
-
-    <!-- SEARCH -->
-
-    <input
-      class="search"
-      id="search"
-      type="text"
-      placeholder="⌕  search the nbhd..."
-      oninput="searchProducts()"
-    >
-
-
-    <!-- CATEGORIES -->
-
-    <div class="categories">
-
-      <button>ALL</button>
-      <button>TECH</button>
-      <button>FASHION</button>
-      <button>BOOKS</button>
-      <button>GAMES</button>
-      <button>OTHER</button>
-
+  container.innerHTML = products.map((product, index) => `
+    <div class="product">
+      <img src="${product.image}" alt="${product.name}">
+      <div class="product-info">
+        <h3>${product.name}</h3>
+        <div class="price">₹${product.price}</div>
+        <button onclick="addToCart(${index})">
+          ADD TO CART
+        </button>
+      </div>
     </div>
+  `).join("");
+}
 
+function addToCart(index) {
+  cart.push(products[index]);
+  updateCart();
+}
 
-    <!-- PRODUCTS -->
+function removeFromCart(index) {
+  cart.splice(index, 1);
+  updateCart();
+}
 
-    <div class="section-title">
+function updateCart() {
+  document.getElementById("cartCount").textContent = cart.length;
 
-      <h2>NEARBY LISTINGS</h2>
+  const items = document.getElementById("cartItems");
 
-      <span>LIVE</span>
-
-    </div>
-
-
-    <div class="products" id="products">
-
-
-      <div class="product">
-
-        <h3>Vintage Hoodie</h3>
-
-        <div class="price">
-          ₹450
-        </div>
-
-        <div class="description">
-          Black oversized hoodie. Good condition.
-        </div>
-
-        <div class="location">
-          ⌖ YOUR NEIGHBOURHOOD
-        </div>
-
+  if (cart.length === 0) {
+    items.innerHTML = `<p class="empty">Your cart is empty.</p>`;
+  } else {
+    items.innerHTML = cart.map((item, index) => `
+      <div class="cart-item">
+        <span>${item.name}</span>
+        <span>
+          ₹${item.price}
+          <button onclick="removeFromCart(${index})">×</button>
+        </span>
       </div>
+    `).join("");
+  }
 
+  const total = cart.reduce((sum, item) => sum + Number(item.price), 0);
+  document.getElementById("total").textContent = total;
+}
 
-      <div class="product">
+function toggleCart() {
+  document.getElementById("cart").classList.toggle("open");
+}
 
-        <h3>Gaming Mouse</h3>
+function placeOrder() {
+  if (cart.length === 0) {
+    alert("Your cart is empty.");
+    return;
+  }
 
-        <div class="price">
-          ₹600
-        </div>
+  const order = cart
+    .map(item => `${item.name} - ₹${item.price}`)
+    .join("\n");
 
-        <div class="description">
-          Working perfectly. Barely used.
-        </div>
+  const total = cart.reduce((sum, item) => sum + Number(item.price), 0);
 
-        <div class="location">
-          ⌖ YOUR NEIGHBOURHOOD
-        </div>
+  alert(
+    "ORDER SUMMARY\n\n" +
+    order +
+    "\n\nTotal: ₹" + total +
+    "\n\nContact NBHD to complete your order."
+  );
+}
 
-      </div>
+displayProducts();
+updateCart();
 
+</script>
 
-      <div class="product">
-
-        <h3>Harry Potter Books</h3>
-
-        <div class="price">
-          ₹350
-        </div>
-
-        <div class="description">
-          Collection of 3 books.
-        </div>
-
-        <div class="location">
-          ⌖ YOUR NEIGHBOURHOOD
-        </div>
-
-      </div>
-
-
-      <div class="product">
-
-        <h3>Football</h3>
-
-        <div class="price">
-          ₹300
-        </div>
-
-        <div class="description">
-          Used but still in good condition.
+</body>
+</html>
